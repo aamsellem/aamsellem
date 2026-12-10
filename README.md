@@ -85,10 +85,30 @@ struct Developer: Identifiable {
 <td width="50%">
 
 #### <img src="https://img.shields.io/badge/⚡-FF6B35?style=flat-square" /> [Olares One Market](https://github.com/aamsellem/olares-one-market)
-**27 optimized AI apps for the Olares One**
-> Hand-tuned for RTX 5090M 24 GB. Gemma 4 26B at **214 t/s** (DFlash), Qwen3.6 27B at **88 t/s** (Turbo) or **77 t/s @ FULL 262K** (long context), Nemotron at **184 t/s**. MTP + DFlash speculative decoding, TurboQuant KV, Voxtral ASR + TTS, OmniVoice 646 languages, music gen. One-click install.
+**59 AI apps tuned for the Olares One**
+> Measured on an RTX 5090 Laptop GPU (24 GB). Qwen4-35B at **646 t/s** on structured output, Gemma 4 26B at **285-312 t/s**, Qwen3.8-Flash-Next (~180B) at **177 t/s**, and **DeepSeek-V4.1-Flash (299 GB) on two Ones** linked by Thunderbolt. Everything registers with Olares Router.
 >
-> `Cloudflare Workers` `TypeScript` `Helm` `llama.cpp` `vLLM` `CUDA`
+> `Cloudflare Workers` `Helm` `Olares Router` `CUDA`
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+#### <img src="https://img.shields.io/badge/🪨-5A5A66?style=flat-square" /> [anaelith](https://github.com/aamsellem/anaelith)
+**Inference engine for big MoE models on a 24 GB card**
+> My fork of Basalt. Long contexts on 24 GB (`--kv-select`: 8 → 77 t/s at 242K tokens), faster drafters, and **one model split over two machines**: DeepSeek-V4.1-Flash goes from 11 t/s on one Olares One to 72-80 on two.
+>
+> `C++` `CUDA` `Blackwell` `Thunderbolt 5`
+
+</td>
+<td width="50%">
+
+#### <img src="https://img.shields.io/badge/✍️-FF9EAA?style=flat-square" /> [Blog](https://blog.aamsellem.workers.dev)
+**Benchmarks and build logs, in French and English**
+> What runs on the Olares One and how fast, measured: speculative decoding, long contexts, the two-machine saga.
+>
+> `Astro` `Cloudflare`
 
 </td>
 </tr>
@@ -114,12 +134,12 @@ ai_tooling:
   belief:   "AI should amplify humans, not replace them"
 
 selfhosted_ai:
-  platform: Olares One (RTX 5090M 24GB + 96GB DDR5, sm_120 Blackwell)
-  backends: [ llama.cpp, vLLM, vLLM-Omni, ExLlamaV3, custom forks (buun, am17an, Genesis) ]
-  models:   [ Qwen3.6-27B-Dense, Gemma-4-26B-A4B, Gemma-4-E4B, Nemotron-3-Nano-30B, Qwen3.5-35B-A3B, Devstral-24B, GLM-4.7, Voxtral, OmniVoice ]
-  speeds:   { Gemma4-DFlash: "214 t/s", Nemotron: "184 t/s", Qwen3.5-Vision: "131 t/s", Qwen3.5: "129 t/s", Gemma4-MTP: "119 t/s", Qwen3.6-Turbo: "88 t/s", Qwen3.6-LongCtx-262K: "77 t/s" }
-  features: [ MTP speculative decoding, DFlash speculative decoding, TurboQuant K8V4 KV, Unsloth Dynamic quants, native vision, ASR + TTS ]
-  apps:     27
+  platform: 2 x Olares One (RTX 5090 Laptop 24GB + 96GB DDR5, sm_120 Blackwell), Thunderbolt 5 between them
+  engines:  [ anaelith (my Basalt fork), llama.cpp, vLLM, ComfyUI ]
+  models:   [ DeepSeek-V4.1-Flash, Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, Gemma-4-26B-A4B, Inkling-2-Mini, MiniMax-H3 ]
+  speeds:   { Qwen4-35B-struct: "646 t/s", Gemma4-26B: "285-312 t/s", Qwen3.8-Flash-Next: "177 t/s", Qwen3.8-27B: "115 t/s", DeepSeek-Flash-on-two-Ones: "72-80 t/s" }
+  features: [ DFlash and DSpark drafters, KV selection for long contexts, 1M-token contexts, one model over two machines, Olares Router ]
+  apps:     59
   format:   Helm charts + Cloudflare Worker market
 
 infrastructure:
@@ -173,6 +193,11 @@ principles:
 [2026-05-07] Gemma 4 E4B MTP, first Blackwell consumer mobile bench: 178 t/s, 77% draft acceptance 🎯
 [2026-05-09] Qwen 3.6 27B Long Context — 77 t/s @ FULL 262K with havenoammo's UD-Q3_K_XL + am17an MTP 🚀
 [2026-05-09] Gemma 4 26B-A4B + DFlash on vLLM tokenspeed-preview — 214 t/s. New speed king 👑
+[2026-11-15] anaelith — my fork of the Basalt engine, tuned for one 24 GB card 🪨
+[2026-12-02] --kv-select — Qwen3.8-27B at 77 t/s 242K tokens deep, 8 t/s before 🧠
+[2026-12-04] Qwen4-35B-A3B on the market the day after its release, 1M-token context 🚀
+[2026-12-09] Second Olares One + a Thunderbolt 5 cable 🔌
+[2026-12-10] DeepSeek-V4.1-Flash (299 GB) on two Ones: 11 → 72-80 t/s, pictures, 1M context ⚡
 ```
 
 ---
